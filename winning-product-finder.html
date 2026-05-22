@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winning Product Finder — Amazon UAE & KSA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06080d;
+  --s1: #0d1017;
+  --s2: #121620;
+  --card: #161b26;
+  --border: #1e2535;
+  --border2: #252d40;
+  --gold: #f0b429;
+  --gold2: #ffd166;
+  --green: #06d6a0;
+  --red: #ef476f;
+  --blue: #118ab2;
+  --text: #e2e8f4;
+  --sub: #8892a4;
+  --dim: #4a5568;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+  min-height: 100vh;
+}
+
+/* Animated bg */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(240,180,41,0.07), transparent),
+              radial-gradient(ellipse 60% 40% at 80% 80%, rgba(6,214,160,0.04), transparent);
+  pointer-events:none; z-index:0;
+}
+
+.wrap { max-width:860px; margin:0 auto; padding:40px 20px 100px; position:relative; z-index:1; }
+
+/* ── HEADER ── */
+.hdr { text-align:center; margin-bottom:52px; }
+.logo {
+  display:inline-flex; align-items:center; gap:10px;
+  background:linear-gradient(135deg,rgba(240,180,41,0.12),rgba(240,180,41,0.04));
+  border:1px solid rgba(240,180,41,0.25);
+  border-radius:100px; padding:8px 20px; margin-bottom:28px;
+}
+.logo-icon { font-size:20px; }
+.logo-text { font-family:'Cabinet Grotesk',sans-serif; font-weight:800; font-size:13px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; }
+
+h1 { font-family:'Cabinet Grotesk',sans-serif; font-size:clamp(30px,5.5vw,52px); font-weight:900; line-height:1.05; margin-bottom:16px; }
+h1 .hi { color:var(--gold); }
+h1 .lo { color:var(--sub); font-weight:400; font-size:0.55em; display:block; margin-top:6px; letter-spacing:1px; }
+.hdr-sub { color:var(--sub); font-size:14.5px; max-width:480px; margin:0 auto; line-height:1.7; }
+
+/* ── STEPPER ── */
+.stepper {
+  display:flex; align-items:center; justify-content:center;
+  gap:0; margin-bottom:44px; position:relative;
+}
+.step-item { display:flex; flex-direction:column; align-items:center; gap:6px; flex:1; max-width:140px; }
+.step-circle {
+  width:36px; height:36px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cabinet Grotesk',sans-serif; font-weight:800; font-size:13px;
+  border:2px solid var(--border2); color:var(--dim);
+  background:var(--s1); transition:all 0.4s; position:relative; z-index:1;
+}
+.step-circle.done { background:var(--green); border-color:var(--green); color:#000; }
+.step-circle.active { background:var(--gold); border-color:var(--gold); color:#000; box-shadow:0 0 20px rgba(240,180,41,0.4); }
+.step-label { font-size:10px; color:var(--dim); text-align:center; letter-spacing:0.5px; font-weight:500; transition:color 0.3s; white-space:nowrap; }
+.step-item.active .step-label { color:var(--gold); }
+.step-item.done .step-label { color:var(--green); }
+.step-line { flex:1; height:2px; background:var(--border2); max-width:60px; transition:background 0.4s; margin-bottom:22px; }
+.step-line.done { background:var(--green); }
+
+/* ── CARDS ── */
+.panel {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:20px; overflow:hidden;
+  animation: slideUp 0.4s ease;
+}
+@keyframes slideUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+.panel-head {
+  padding:22px 28px; border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:14px;
+}
+.panel-icon { font-size:22px; }
+.panel-title { font-family:'Cabinet Grotesk',sans-serif; font-weight:800; font-size:18px; }
+.panel-sub { font-size:12px; color:var(--sub); margin-top:2px; }
+.panel-body { padding:28px; }
+
+/* ── STEP 1: CONFIG ── */
+.field-group { margin-bottom:24px; }
+.field-label { font-size:12px; font-weight:600; color:var(--sub); letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; display:block; }
+
+.seg-btns { display:flex; gap:8px; flex-wrap:wrap; }
+.seg-btn {
+  padding:9px 18px; border-radius:10px; border:1px solid var(--border2);
+  background:transparent; color:var(--sub); font-size:13px; font-weight:500;
+  cursor:pointer; transition:all 0.2s; font-family:'Instrument Sans',sans-serif;
+}
+.seg-btn:hover { border-color:var(--gold); color:var(--gold); background:rgba(240,180,41,0.05); }
+.seg-btn.sel { background:rgba(240,180,41,0.12); border-color:var(--gold); color:var(--gold); font-weight:600; }
+
+.cat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+.cat-card {
+  padding:12px 14px; border-radius:12px; border:1px solid var(--border2);
+  background:var(--s2); cursor:pointer; transition:all 0.2s;
+  display:flex; align-items:center; gap:10px;
+}
+.cat-card:hover { border-color:rgba(240,180,41,0.4); transform:translateY(-1px); }
+.cat-card.sel { border-color:var(--gold); background:rgba(240,180,41,0.08); }
+.cat-card.sel .cat-name { color:var(--gold); }
+.cat-icon { font-size:20px; flex-shrink:0; }
+.cat-name { font-size:12.5px; font-weight:600; color:var(--sub); }
+
+.budget-row { display:flex; gap:8px; }
+.budget-btn {
+  flex:1; padding:10px; border-radius:10px; border:1px solid var(--border2);
+  background:transparent; color:var(--sub); font-size:13px; font-weight:500;
+  cursor:pointer; transition:all 0.2s; text-align:center; font-family:'Instrument Sans',sans-serif;
+}
+.budget-btn:hover { border-color:var(--green); color:var(--green); }
+.budget-btn.sel { background:rgba(6,214,160,0.08); border-color:var(--green); color:var(--green); font-weight:600; }
+
+.launch-btn {
+  width:100%; padding:16px; border-radius:14px;
+  background:linear-gradient(135deg,var(--gold),#e8a020);
+  color:#000; font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:900; font-size:16px; letter-spacing:0.5px;
+  border:none; cursor:pointer; transition:all 0.25s;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  margin-top:28px;
+}
+.launch-btn:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 8px 30px rgba(240,180,41,0.35); }
+.launch-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+
+/* ── LOADING ── */
+.loading-wrap { padding:52px 28px; text-align:center; }
+.orbit {
+  width:64px; height:64px; border-radius:50%;
+  border:3px solid var(--border2);
+  border-top:3px solid var(--gold);
+  border-right:3px solid var(--gold2);
+  animation:spin 1s linear infinite;
+  margin:0 auto 24px;
+}
+@keyframes spin { to{transform:rotate(360deg)} }
+.loading-title { font-family:'Cabinet Grotesk',sans-serif; font-weight:800; font-size:18px; margin-bottom:8px; }
+.loading-sub { color:var(--sub); font-size:13px; }
+
+.progress-track { background:var(--border); border-radius:100px; height:4px; margin:24px 0 12px; overflow:hidden; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold2)); border-radius:100px; width:0%; transition:width 0.6s ease; }
+
+.task-list { display:flex; flex-direction:column; gap:8px; max-width:340px; margin:0 auto; }
+.task-row { display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:8px; background:var(--s2); font-size:13px; color:var(--sub); transition:all 0.3s; }
+.task-row.done { color:var(--green); }
+.task-row.active { color:var(--text); background:rgba(240,180,41,0.06); border:1px solid rgba(240,180,41,0.15); }
+.task-dot { width:8px; height:8px; border-radius:50%; background:var(--border2); flex-shrink:0; transition:all 0.3s; }
+.task-row.done .task-dot { background:var(--green); }
+.task-row.active .task-dot { background:var(--gold); box-shadow:0 0 8px rgba(240,180,41,0.6); animation:pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* ── RESULTS ── */
+.results-grid { display:flex; flex-direction:column; gap:20px; }
+
+/* Score banner */
+.score-banner {
+  background:linear-gradient(135deg,rgba(240,180,41,0.1),rgba(240,180,41,0.03));
+  border:1px solid rgba(240,180,41,0.25);
+  border-radius:16px; padding:24px 28px;
+  display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+}
+.score-circle {
+  width:80px; height:80px; border-radius:50%;
+  background:conic-gradient(var(--gold) 0%, var(--gold) var(--pct,0%), var(--border2) var(--pct,0%));
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; position:relative;
+}
+.score-circle::before {
+  content:''; position:absolute; inset:8px;
+  background:var(--card); border-radius:50%;
+}
+.score-num { font-family:'Cabinet Grotesk',sans-serif; font-weight:900; font-size:22px; color:var(--gold); position:relative; z-index:1; }
+.score-info { flex:1; min-width:180px; }
+.score-title { font-family:'Cabinet Grotesk',sans-serif; font-weight:900; font-size:22px; margin-bottom:4px; }
+.score-verdict { font-size:13px; color:var(--sub); line-height:1.6; }
+.score-badge { padding:4px 12px; border-radius:100px; font-size:11px; font-weight:700; font-family:'Cabinet Grotesk',sans-serif; letter-spacing:1px; }
+.badge-hot { background:rgba(240,180,41,0.15); color:var(--gold); border:1px solid rgba(240,180,41,0.3); }
+.badge-good { background:rgba(6,214,160,0.12); color:var(--green); border:1px solid rgba(6,214,160,0.3); }
+.badge-ok { background:rgba(17,138,178,0.12); color:var(--blue); border:1px solid rgba(17,138,178,0.3); }
+
+/* Section card */
+.sec { background:var(--s2); border:1px solid var(--border); border-radius:16px; overflow:hidden; }
+.sec-head { padding:16px 22px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+.sec-icon { font-size:18px; }
+.sec-title { font-family:'Cabinet Grotesk',sans-serif; font-weight:800; font-size:15px; }
+.sec-body { padding:22px; }
+
+/* Metrics row */
+.metrics-row { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; margin-bottom:16px; }
+.metric-box { background:var(--card); border:1px solid var(--border2); border-radius:12px; padding:14px 16px; }
+.metric-val { font-family:'Cabinet Grotesk',sans-serif; font-weight:900; font-size:22px; margin-bottom:3px; }
+.metric-lbl { font-size:11px; color:var(--sub); font-weight:500; letter-spacing:0.5px; }
+.gold-v { color:var(--gold); }
+.green-v { color:var(--green); }
+.red-v { color:var(--red); }
+.blue-v { color:var(--blue); }
+
+/* Content styling from AI */
+.ai-content { font-size:14px; line-height:1.85; color:#b8c4d8; }
+.ai-content h3 { font-family:'Cabinet Grotesk',sans-serif; font-weight:800; font-size:15px; color:var(--text); margin:18px 0 8px; }
+.ai-content h3:first-child { margin-top:0; }
+.ai-content ul { list-style:none; padding:0; }
+.ai-content ul li { padding:5px 0 5px 18px; position:relative; }
+.ai-content ul li::before { content:'▸'; position:absolute; left:0; color:var(--gold); font-size:10px; top:8px; }
+.ai-content ol { padding-left:20px; }
+.ai-content ol li { padding:4px 0; }
+.ai-content strong { color:var(--text); font-weight:600; }
+.ai-content em { color:var(--gold); font-style:normal; }
+.ai-content code { background:rgba(240,180,41,0.1); border:1px solid rgba(240,180,41,0.2); color:var(--gold); padding:2px 7px; border-radius:5px; font-size:12px; font-family:monospace; }
+.ai-content p { margin-bottom:10px; }
+.ai-content .tip { background:rgba(6,214,160,0.06); border-left:3px solid var(--green); padding:12px 16px; border-radius:0 10px 10px 0; margin:12px 0; font-size:13px; color:#a0b8a8; }
+
+/* Keywords */
+.kw-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.kw-chip { background:rgba(17,138,178,0.1); border:1px solid rgba(17,138,178,0.25); color:#5bc4e0; font-size:12px; padding:5px 12px; border-radius:8px; font-weight:500; }
+.kw-chip.hi { background:rgba(240,180,41,0.1); border-color:rgba(240,180,41,0.3); color:var(--gold2); }
+
+/* Competition bars */
+.comp-bar-row { display:flex; flex-direction:column; gap:10px; }
+.comp-row { display:flex; align-items:center; gap:12px; }
+.comp-label { font-size:12px; color:var(--sub); min-width:90px; }
+.comp-track { flex:1; height:7px; background:var(--border2); border-radius:100px; overflow:hidden; }
+.comp-fill { height:100%; border-radius:100px; transition:width 1s ease; }
+.comp-val { font-size:12px; font-weight:700; min-width:35px; text-align:right; }
+.fill-green { background:var(--green); }
+.fill-gold { background:var(--gold); }
+.fill-red { background:var(--red); }
+
+/* Action steps */
+.action-steps { display:flex; flex-direction:column; gap:10px; }
+.action-step {
+  display:flex; align-items:flex-start; gap:14px;
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:12px; padding:14px 16px;
+}
+.step-num {
+  width:28px; height:28px; border-radius:50%; flex-shrink:0;
+  background:rgba(240,180,41,0.15); border:1px solid rgba(240,180,41,0.3);
+  color:var(--gold); font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:900; font-size:13px; display:flex; align-items:center; justify-content:center;
+}
+.step-text { font-size:13.5px; color:#b8c4d8; line-height:1.6; flex:1; }
+.step-text strong { color:var(--text); display:block; margin-bottom:3px; }
+
+/* Reset btn */
+.reset-row { text-align:center; margin-top:28px; }
+.reset-btn {
+  background:transparent; border:1px solid var(--border2); color:var(--sub);
+  padding:10px 24px; border-radius:10px; font-size:13px; cursor:pointer;
+  font-family:'Instrument Sans',sans-serif; font-weight:500; transition:all 0.2s;
+}
+.reset-btn:hover { border-color:var(--gold); color:var(--gold); }
+
+/* Error */
+.err-box { background:rgba(239,71,111,0.06); border:1px solid rgba(239,71,111,0.2); border-radius:12px; padding:20px; color:#ff8aaa; font-size:14px; }
+
+@media(max-width:600px) {
+  .metrics-row { grid-template-columns:1fr 1fr; }
+  .cat-grid { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Header -->
+  <div class="hdr">
+    <div class="logo">
+      <span class="logo-icon">🏆</span>
+      <span class="logo-text">Winning Product Finder</span>
+    </div>
+    <h1>
+      Amazon Par <span class="hi">Winning Product</span>
+      <span class="lo">UAE & Saudi Arabia — AI-Powered Research Engine</span>
+    </h1>
+    <p class="hdr-sub">Category chunno, market select karo — AI real-time research karke complete winning product idea dega with scores, keywords, aur launch strategy.</p>
+  </div>
+
+  <!-- Stepper -->
+  <div class="stepper" id="stepper">
+    <div class="step-item active" id="si1">
+      <div class="step-circle active" id="sc1">1</div>
+      <div class="step-label">Setup</div>
+    </div>
+    <div class="step-line" id="sl1"></div>
+    <div class="step-item" id="si2">
+      <div class="step-circle" id="sc2">2</div>
+      <div class="step-label">Research</div>
+    </div>
+    <div class="step-line" id="sl2"></div>
+    <div class="step-item" id="si3">
+      <div class="step-circle" id="sc3">3</div>
+      <div class="step-label">Result</div>
+    </div>
+  </div>
+
+  <!-- Content area -->
+  <div id="app"></div>
+
+</div>
+
+<script>
+// ── State ──
+let state = {
+  market: 'UAE',
+  category: '',
+  budget: '',
+  step: 1
+};
+
+const categories = [
+  { id:'kitchen', icon:'🍳', name:'Kitchen & Home' },
+  { id:'beauty', icon:'💄', name:'Beauty & Skin' },
+  { id:'baby', icon:'👶', name:'Baby & Kids' },
+  { id:'sports', icon:'🏋️', name:'Sports & Fitness' },
+  { id:'electronics', icon:'🔌', name:'Electronics & Gadgets' },
+  { id:'office', icon:'💼', name:'Office & Stationery' },
+  { id:'pets', icon:'🐾', name:'Pets & Animals' },
+  { id:'car', icon:'🚗', name:'Car Accessories' },
+  { id:'health', icon:'💊', name:'Health & Wellness' },
+  { id:'fashion', icon:'👗', name:'Fashion & Accessories' },
+  { id:'toys', icon:'🎮', name:'Toys & Games' },
+  { id:'garden', icon:'🌿', name:'Garden & Outdoor' },
+];
+
+// ── Render ──
+function render() {
+  if (state.step === 1) renderStep1();
+  else if (state.step === 2) renderStep2();
+  else if (state.step === 3) renderStep3();
+  updateStepper();
+}
+
+function updateStepper() {
+  [1,2,3].forEach(i => {
+    const circle = document.getElementById(`sc${i}`);
+    const item = document.getElementById(`si${i}`);
+    circle.className = 'step-circle';
+    item.className = 'step-item';
+    if (i < state.step) { circle.classList.add('done'); circle.innerHTML='✓'; item.classList.add('done'); }
+    else if (i === state.step) { circle.classList.add('active'); circle.innerHTML=i; item.classList.add('active'); }
+    else { circle.innerHTML=i; }
+    if (i < 3) {
+      const line = document.getElementById(`sl${i}`);
+      line.className = 'step-line' + (i < state.step ? ' done' : '');
+    }
+  });
+}
+
+// ── STEP 1 ──
+function renderStep1() {
+  document.getElementById('app').innerHTML = `
+  <div class="panel">
+    <div class="panel-head">
+      <span class="panel-icon">⚙️</span>
+      <div>
+        <div class="panel-title">Research Setup</div>
+        <div class="panel-sub">Market aur category select karo — AI deep dive karega</div>
+      </div>
+    </div>
+    <div class="panel-body">
+
+      <div class="field-group">
+        <label class="field-label">🌍 Target Market</label>
+        <div class="seg-btns">
+          <button class="seg-btn ${state.market==='UAE'?'sel':''}" onclick="setMarket('UAE',this)">🇦🇪 Amazon UAE</button>
+          <button class="seg-btn ${state.market==='Saudi Arabia'?'sel':''}" onclick="setMarket('Saudi Arabia',this)">🇸🇦 Amazon Saudi</button>
+          <button class="seg-btn ${state.market==='Both UAE & Saudi Arabia'?'sel':''}" onclick="setMarket('Both UAE & Saudi Arabia',this)">🌍 Dono Markets</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">📦 Product Category</label>
+        <div class="cat-grid" id="catGrid">
+          ${categories.map(c=>`
+            <div class="cat-card ${state.category===c.id?'sel':''}" onclick="setCategory('${c.id}','${c.name}')">
+              <span class="cat-icon">${c.icon}</span>
+              <span class="cat-name">${c.name}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">💰 Starting Budget</label>
+        <div class="budget-row">
+          <button class="budget-btn ${state.budget==='low'?'sel':''}" onclick="setBudget('low',this)">AED 3K–8K<br><small>Beginner</small></button>
+          <button class="budget-btn ${state.budget==='mid'?'sel':''}" onclick="setBudget('mid',this)">AED 8K–20K<br><small>Intermediate</small></button>
+          <button class="budget-btn ${state.budget==='high'?'sel':''}" onclick="setBudget('high',this)">AED 20K+<br><small>Advanced</small></button>
+        </div>
+      </div>
+
+      <button class="launch-btn" id="launchBtn" onclick="startResearch()" ${(!state.category||!state.budget)?'disabled':''}>
+        <span>🚀</span> Winning Product Dhundho
+      </button>
+    </div>
+  </div>`;
+}
+
+function setMarket(m) { state.market = m; render(); }
+function setCategory(id, name) { state.category = id; state.categoryName = name; render(); }
+function setBudget(b) { state.budget = b; render(); }
+
+// ── STEP 2: LOADING ──
+function renderStep2() {
+  document.getElementById('app').innerHTML = `
+  <div class="panel">
+    <div class="loading-wrap">
+      <div class="orbit"></div>
+      <div class="loading-title">AI Research Chal Rahi Hai...</div>
+      <div class="loading-sub">${state.categoryName} — ${state.market}</div>
+      <div class="progress-track"><div class="progress-fill" id="progBar"></div></div>
+      <div class="task-list" id="taskList">
+        <div class="task-row active" id="t1"><div class="task-dot"></div>Amazon market trends analyze ho rahi hain</div>
+        <div class="task-row" id="t2"><div class="task-dot"></div>Competition level check ho raha hai</div>
+        <div class="task-row" id="t3"><div class="task-dot"></div>Demand & pricing data fetch ho raha hai</div>
+        <div class="task-row" id="t4"><div class="task-dot"></div>Keywords research ho rahi hai</div>
+        <div class="task-row" id="t5"><div class="task-dot"></div>Winning product idea generate ho raha hai</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function animateLoading(onDone) {
+  let pct = 0;
+  const steps = ['t1','t2','t3','t4','t5'];
+  let si = 0;
+  const iv = setInterval(() => {
+    pct += 2;
+    const bar = document.getElementById('progBar');
+    if (bar) bar.style.width = Math.min(pct,95) + '%';
+    const newStep = Math.floor(pct / 20);
+    if (newStep > si && si < steps.length) {
+      const prev = document.getElementById(steps[si]);
+      if (prev) { prev.className='task-row done'; prev.querySelector('.task-dot').style.background='var(--green)'; }
+      si = newStep;
+      if (si < steps.length) {
+        const cur = document.getElementById(steps[si]);
+        if (cur) cur.className='task-row active';
+      }
+    }
+    if (pct >= 95) { clearInterval(iv); onDone(); }
+  }, 80);
+}
+
+// ── START RESEARCH ──
+async function startResearch() {
+  state.step = 2;
+  render();
+  animateLoading(() => {});
+
+  const budgetMap = { low:'AED 3,000–8,000 (beginner)', mid:'AED 8,000–20,000 (intermediate)', high:'AED 20,000+ (advanced)' };
+
+  const prompt = `You are an expert Amazon FBA product researcher specializing in ${state.market} marketplace.
+
+A beginner seller from Qatar wants to find a WINNING PRODUCT in the "${state.categoryName}" category with budget: ${budgetMap[state.budget]}.
+
+Use web search to research CURRENT data (2025) and generate a complete winning product analysis.
+
+RESPOND ONLY IN THIS EXACT JSON FORMAT (no markdown, no backticks, pure JSON):
+{
+  "product_name": "specific product name",
+  "product_emoji": "relevant emoji",
+  "tagline": "one punchy line about why this product wins",
+  "opportunity_score": 85,
+  "verdict": "Hot Opportunity / Good Potential / Moderate",
+  "monthly_searches": "15,000–25,000",
+  "avg_price_aed": "85–120",
+  "est_monthly_revenue": "AED 8,000–15,000",
+  "competition_level": "Low",
+  "profit_margin": "35–45%",
+  "why_winning": "3-4 sentences explaining exactly why this product wins in this specific market right now",
+  "competition_analysis": {
+    "top_sellers": 40,
+    "reviews_needed": 30,
+    "price_wars": 25,
+    "market_saturation": 20
+  },
+  "top_keywords": ["keyword1","keyword2","keyword3","keyword4","keyword5"],
+  "long_tail_keywords": ["long tail 1","long tail 2","long tail 3"],
+  "product_improvements": "What specific improvements to make over existing products to stand out",
+  "sourcing_tip": "Where and how to source this product (Alibaba, China, India etc)",
+  "launch_steps": [
+    {"title":"Step title","detail":"detailed action to take"},
+    {"title":"Step title","detail":"detailed action to take"},
+    {"title":"Step title","detail":"detailed action to take"},
+    {"title":"Step title","detail":"detailed action to take"},
+    {"title":"Step title","detail":"detailed action to take"}
+  ],
+  "ppc_budget": "AED 30–50/day",
+  "break_even_units": 45,
+  "risk_level": "Low",
+  "market_insight": "One important insight about buying behavior in ${state.market} for this category"
+}`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        tools: [{ type:"web_search_20250305", name:"web_search" }],
+        system: "You are an Amazon FBA expert. Always respond with pure JSON only — no markdown fences, no preamble, no explanation. Just the raw JSON object.",
+        messages:[{ role:"user", content: prompt }]
+      })
+    });
+
+    const data = await res.json();
+    const raw = data.content.map(i => i.type==="text" ? i.text : "").filter(Boolean).join("\n");
+    const clean = raw.replace(/```json|```/g,'').trim();
+
+    // Find JSON object
+    const match = clean.match(/\{[\s\S]*\}/);
+    if (!match) throw new Error("JSON parse failed");
+    const product = JSON.parse(match[0]);
+
+    // Update progress to 100%
+    const bar = document.getElementById('progBar');
+    if (bar) bar.style.width = '100%';
+
+    setTimeout(() => {
+      state.step = 3;
+      state.product = product;
+      render();
+    }, 600);
+
+  } catch(err) {
+    state.step = 3;
+    state.product = null;
+    state.error = err.message;
+    render();
+  }
+}
+
+// ── STEP 3: RESULTS ──
+function renderStep3() {
+  const app = document.getElementById('app');
+  if (state.error || !state.product) {
+    app.innerHTML = `<div class="err-box">⚠️ <strong>Research Failed:</strong> ${state.error||'Unknown error'}. Please try again.</div>
+    <div class="reset-row"><button class="reset-btn" onclick="resetApp()">↩ Dobara Try Karo</button></div>`;
+    return;
+  }
+
+  const p = state.product;
+  const scoreColor = p.opportunity_score >= 80 ? 'var(--gold)' : p.opportunity_score >= 65 ? 'var(--green)' : 'var(--blue)';
+  const badgeClass = p.opportunity_score >= 80 ? 'badge-hot' : p.opportunity_score >= 65 ? 'badge-good' : 'badge-ok';
+  const badgeText = p.opportunity_score >= 80 ? '🔥 HOT' : p.opportunity_score >= 65 ? '✅ GOOD' : '⚡ OK';
+  const scorePct = (p.opportunity_score || 75) + '%';
+
+  const comp = p.competition_analysis || { top_sellers:40, reviews_needed:30, price_wars:25, market_saturation:20 };
+
+  app.innerHTML = `
+  <div class="results-grid">
+
+    <!-- Score Banner -->
+    <div class="score-banner">
+      <div class="score-circle" style="--pct:${scorePct}">
+        <span class="score-num">${p.opportunity_score}</span>
+      </div>
+      <div class="score-info">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+          <div class="score-title">${p.product_emoji || '📦'} ${p.product_name}</div>
+          <span class="score-badge ${badgeClass}">${badgeText}</span>
+        </div>
+        <div class="score-verdict">${p.tagline}</div>
+      </div>
+    </div>
+
+    <!-- Key Metrics -->
+    <div class="sec">
+      <div class="sec-head"><span class="sec-icon">📊</span><span class="sec-title">Key Market Metrics</span></div>
+      <div class="sec-body">
+        <div class="metrics-row">
+          <div class="metric-box"><div class="metric-val gold-v">${p.monthly_searches}</div><div class="metric-lbl">Monthly Searches</div></div>
+          <div class="metric-box"><div class="metric-val green-v">${p.avg_price_aed} AED</div><div class="metric-lbl">Avg Selling Price</div></div>
+          <div class="metric-box"><div class="metric-val blue-v">${p.est_monthly_revenue}</div><div class="metric-lbl">Est. Monthly Revenue</div></div>
+          <div class="metric-box"><div class="metric-val gold-v">${p.profit_margin}</div><div class="metric-lbl">Profit Margin</div></div>
+          <div class="metric-box"><div class="metric-val green-v">${p.competition_level}</div><div class="metric-lbl">Competition</div></div>
+          <div class="metric-box"><div class="metric-val ${p.risk_level==='Low'?'green-v':p.risk_level==='Medium'?'gold-v':'red-v'}">${p.risk_level}</div><div class="metric-lbl">Risk Level</div></div>
+        </div>
+        <div class="ai-content"><div class="tip">💡 <strong>Market Insight:</strong> ${p.market_insight}</div></div>
+      </div>
+    </div>
+
+    <!-- Why Winning -->
+    <div class="sec">
+      <div class="sec-head"><span class="sec-icon">🏆</span><span class="sec-title">Kyun Hai Yeh Winning Product?</span></div>
+      <div class="sec-body">
+        <div class="ai-content"><p>${p.why_winning}</p>
+        <p><strong>Product Improvement:</strong> ${p.product_improvements}</p>
+        <p><strong>Sourcing:</strong> ${p.sourcing_tip}</p></div>
+      </div>
+    </div>
+
+    <!-- Competition -->
+    <div class="sec">
+      <div class="sec-head"><span class="sec-icon">⚔️</span><span class="sec-title">Competition Analysis</span></div>
+      <div class="sec-body">
+        <div class="comp-bar-row">
+          <div class="comp-row">
+            <span class="comp-label">Top Sellers</span>
+            <div class="comp-track"><div class="comp-fill fill-green" style="width:${comp.top_sellers}%"></div></div>
+            <span class="comp-val green-v">${comp.top_sellers}%</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-label">Reviews Needed</span>
+            <div class="comp-track"><div class="comp-fill fill-gold" style="width:${comp.reviews_needed}%"></div></div>
+            <span class="comp-val gold-v">${comp.reviews_needed}%</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-label">Price Wars</span>
+            <div class="comp-track"><div class="comp-fill fill-red" style="width:${comp.price_wars}%"></div></div>
+            <span class="comp-val red-v">${comp.price_wars}%</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-label">Saturation</span>
+            <div class="comp-track"><div class="comp-fill fill-gold" style="width:${comp.market_saturation}%"></div></div>
+            <span class="comp-val gold-v">${comp.market_saturation}%</span>
+          </div>
+        </div>
+        <div style="margin-top:16px;" class="ai-content">
+          <p>Break-even ke liye approximately <strong>${p.break_even_units} units</strong> sell karne honge. PPC budget: <em>${p.ppc_budget}</em></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keywords -->
+    <div class="sec">
+      <div class="sec-head"><span class="sec-icon">🔑</span><span class="sec-title">Top Keywords (Listing mein use karo)</span></div>
+      <div class="sec-body">
+        <div style="margin-bottom:12px;">
+          <div style="font-size:11px;color:var(--sub);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">🔥 High Volume Keywords</div>
+          <div class="kw-chips">${(p.top_keywords||[]).map(k=>`<span class="kw-chip hi">${k}</span>`).join('')}</div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--sub);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">💎 Long-tail (Low Competition)</div>
+          <div class="kw-chips">${(p.long_tail_keywords||[]).map(k=>`<span class="kw-chip">${k}</span>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Launch Plan -->
+    <div class="sec">
+      <div class="sec-head"><span class="sec-icon">🚀</span><span class="sec-title">Step-by-Step Launch Plan</span></div>
+      <div class="sec-body">
+        <div class="action-steps">
+          ${(p.launch_steps||[]).map((s,i)=>`
+            <div class="action-step">
+              <div class="step-num">${i+1}</div>
+              <div class="step-text"><strong>${s.title}</strong>${s.detail}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="reset-row">
+      <button class="reset-btn" onclick="resetApp()">🔄 Nayi Category Research Karo</button>
+    </div>
+
+  </div>`;
+}
+
+function resetApp() {
+  state = { market: state.market, category:'', categoryName:'', budget:'', step:1, product:null, error:null };
+  render();
+}
+
+// Init
+render();
+</script>
+</body>
+</html>
